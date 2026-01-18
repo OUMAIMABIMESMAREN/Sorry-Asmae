@@ -97,5 +97,9 @@ public class Reservation {
     @JoinColumn(name = "panier_id")
     private Panier panier;
     private String bookingStatus;
+    public String getBookingStatus() {
+        return bookingStatus != null ? bookingStatus : "upcoming";
+    }
+
 
 }

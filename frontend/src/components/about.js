@@ -11,15 +11,15 @@ const About = () => {
     {
       id: 1,
       name: "Lina P.",
-      role: "Participante",
-      text: "J'ai découvert des concerts exclusifs grâce à GetUrTicket. La réservation est plus simple qu'un achat e-commerce !",
+      role: "Participant",
+      text: "I discovered exclusive concerts thanks to GetUrTicket. Booking is simpler than e-commerce!",
       rating: "★★★★★"
     },
     {
       id: 2,
       name: "Mehdi R.",
-      role: "Organisateur",
-      text: "Gérer mes festivals est devenu intuitif. Les outils d'inscription et de QR codes m'économisent 10h/semaine !",
+      role: "Organizer",
+      text: "Managing my festivals has become intuitive. The registration and QR code tools save me 10h/week!",
       rating: "★★★★☆"
     }
   ];
@@ -32,11 +32,11 @@ const About = () => {
       <div className="about-banner">
         <img 
           src="/images/event-crowd.webp"  // Image de foule/événement
-          alt="Communauté EventLink" className="banner-image"
+          alt="EventLink Community" className="banner-image"
         />
 
         <div className="banner-overlay">
-          <h1>GetUrTicket : Votre pont vers l'expérience événementielle</h1>
+          <h1>GetUrTicket: Your bridge to the event experience</h1>
         </div>
       </div>
 
@@ -44,29 +44,29 @@ const About = () => {
 
          {/* --- Notre Histoire --- */}
          <section className="about-section">
-          <h2 className="section-title">Notre histoire</h2>
+          <h2 className="section-title">Our Story</h2>
           <div className="history-timeline">
             <div className="timeline-item">
-              <h3>2023 : L'idée 💡</h3>
+              <h3>2023: The Idea 💡</h3>
               <p>
-                Tout commence à la fac, lors d'un projet de développement. 
-                <strong> Frustrées par la complexité des réservations événementielles</strong>, 
-                nous décidons de créer une solution simple et moderne.
+                It all started at university, during a development project. 
+                <strong> Frustrated by the complexity of event bookings</strong>, 
+                we decided to create a simple and modern solution.
               </p>
             </div>
             <div className="timeline-item">
-              <h3>2024 : Le lancement 🚀</h3>
+              <h3>2024: The Launch 🚀</h3>
               <p>
-                Après des mois de codage intensif entre cours à la Faculté des Sciences, 
-                GetYourTicket voit le jour avec <strong>15 événements pilotes</strong> organisés 
-                par des associations étudiantes.
+                After months of intensive coding between classes at the Faculty of Sciences, 
+                GetYourTicket was born with <strong>15 pilot events</strong> organized 
+                by student associations.
               </p>
             </div>
             <div className="timeline-item">
-              <h3>Aujourd'hui : L'ambition ✨</h3>
+              <h3>Today: The Ambition ✨</h3>
               <p>
-                Devenir la référence pour les <strong>événements universitaires et culturels au Maroc</strong>, 
-                tout en gardant notre âme de développeuses passionnées.
+                To become the reference for <strong>university and cultural events in Morocco</strong>, 
+                while keeping our soul as passionate developers.
               </p>
             </div>
           </div>
@@ -74,26 +74,26 @@ const About = () => {
 
         {/* --- Équipe --- */}
         <section className="about-section">
-          <h2 className="section-title">L'équipe derrière GetYourTicket</h2>
+          <h2 className="section-title">The Team Behind GetYourTicket</h2>
           <div className="team-grid">
             {[
               { 
                 name: "Oumaima Bimesmaren", 
-                role: "Développeuse Full-Stack", 
-                bio: "Spécialisée en UX/UI, elle rend l'application intuitive comme une seconde nature.",
-                funFact: "🎧 Playlist coding : Lo-fi beats & Rai"
+                role: "Full-Stack Developer", 
+                bio: "Specialized in UX/UI, she makes the application intuitive like second nature.",
+                funFact: "🎧 Coding playlist: Lo-fi beats & Rai"
               },
               { 
                 name: "Imane Chaabani", 
-                role: "Responsable Back-End", 
-                bio: "Génie des bases de données et de la sécurité, elle garantit des transactions fluides et sécurisées.",
-                funFact: "⚡ Fun fact : Peut résoudre un Rubik's cube en 2 min"
+                role: "Back-End Lead", 
+                bio: "Database and security genius, she ensures smooth and secure transactions.",
+                funFact: "⚡ Fun fact: Can solve a Rubik's cube in 2 min"
               },
               { 
                 name: "Assia Tamai", 
-                role: "Cheffe de projet", 
-                bio: "Transforme les bugs en fonctionnalités et les idées en roadmap claire.",
-                funFact: "🌱 Passion : Permaculture et tech for good"
+                role: "Project Manager", 
+                bio: "Transforms bugs into features and ideas into clear roadmap.",
+                funFact: "🌱 Passion: Permaculture and tech for good"
               }
             ].map((member, index) => (
               <div key={index} className="team-card">
@@ -110,45 +110,45 @@ const About = () => {
 
         {/* Valeurs */}
         <section className="about-section">
-          <h2 className="section-title">Notre philosophie</h2>
+          <h2 className="section-title">Our Philosophy</h2>
           <div className="value-cards">
             <div className="value-card">
-              <h3>🎟️ Pour les participants</h3>
-              <p>Trouvez l'événement parfait en 3 clics, sans stress de billetterie.</p>
+              <h3>🎟️ For Participants</h3>
+              <p>Find the perfect event in 3 clicks, without booking stress.</p>
             </div>
             <div className="value-card">
-              <h3>📢 Pour les organisateurs</h3>
-              <p>Outils tout-en-un pour maximiser votre audience et gestion.</p>
+              <h3>📢 For Organizers</h3>
+              <p>All-in-one tools to maximize your audience and management.</p>
             </div>
           </div>
         </section>
 
         {/* Fonctionnalités phares (adaptées à vos personas) */}
         <section className="about-section">
-          <h2 className="section-title">Ce qui nous différencie</h2>
+          <h2 className="section-title">What Makes Us Different</h2>
           <div className="feature-grid">
             <div className="feature-card">
-              <h4>🔍 Découverte intelligente</h4>
-              <p>Algorithmes de recommandation basés sur vos centres d'intérêt.</p>
+              <h4>🔍 Smart Discovery</h4>
+              <p>Recommendation algorithms based on your interests.</p>
             </div>
             <div className="feature-card">
-              <h4>💳 Paiement sécurisé</h4>
-              <p>Intégration CMI et cartes bancaires pour transactions fluides.</p>
+              <h4>💳 Secure Payment</h4>
+              <p>CMI and bank card integration for smooth transactions.</p>
             </div>
             <div className="feature-card">
-              <h4>📊 Dashboard organisateur</h4>
-              <p>Suivi en temps réel des réservations et statistiques.</p>
+              <h4>📊 Organizer Dashboard</h4>
+              <p>Real-time booking tracking and statistics.</p>
             </div>
             <div className="feature-card">
-              <h4>📱 QR Codes instantanés</h4>
-              <p>Validation d'entrée en 2 secondes, même hors ligne.</p>
+              <h4>📱 Instant QR Codes</h4>
+              <p>Entry validation in 2 seconds, even offline.</p>
             </div>
           </div>
         </section>
 
         {/* Témoignages */}
         <section className="about-section">
-          <h2 className="section-title">Ils utilisent GetUrTicket</h2>
+          <h2 className="section-title">They Use GetUrTicket</h2>
           <div className="testimonials-grid">
             {testimonials.map((testimonial) => (
               <div key={testimonial.id} className="testimonial-card">
@@ -166,12 +166,12 @@ const About = () => {
         {/* CTA différenciés */}
         <div className="dual-cta">
           <div className="cta-card participant-cta">
-            <h3>Vous souhaitez participer ?</h3>
-            <a href="/events" className="cta-btn">Explorer les événements</a>
+            <h3>Want to participate?</h3>
+            <a href="/events" className="cta-btn">Explore events</a>
           </div>
           <div className="cta-card organizer-cta">
-            <h3>Vous organisez ?</h3>
-            <a href="/organizer/signup" className="cta-btn">Créer un compte pro</a>
+            <h3>Are you an organizer?</h3>
+            <a href="/organizer/signup" className="cta-btn">Create a pro account</a>
           </div>
         </div>
       </div>

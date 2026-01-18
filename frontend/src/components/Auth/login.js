@@ -33,10 +33,10 @@ const Login = () => {
           navigate('/Dashboards/dashboardparticipant');
           break;
         case 'ORGANIZER':
-          navigate('/Dashboards/dashboardorganizer');
+          navigate('/Dashboards/Organisateur/dashboardorganizer');
           break;
         case 'ADMIN':
-          navigate('/Dashboards/dashboardadmin');
+          navigate('/Dashboards/Admin/DashboardAdmin');
           break;
         default:
           navigate('/'); // Default to home page if the role is unrecognized

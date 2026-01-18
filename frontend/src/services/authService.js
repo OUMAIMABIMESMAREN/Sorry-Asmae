@@ -32,7 +32,31 @@ class AuthService {
         }
     }
 
-    logout() {
+    async logout() {
+        try {
+            const token = this.getToken();
+            if (token) {
+                const response = await fetch(`${API_URL}/logout`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+            }
+        } catch (error) {
+            console.error('Error during logout:', error);
+        } finally {
+            // Always clear local storage, even if the API call fails
+            this.clearAuth();
+        }
+    }
+
+    clearAuth() {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
     }

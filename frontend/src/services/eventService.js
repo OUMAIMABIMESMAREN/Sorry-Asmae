@@ -64,7 +64,7 @@ class EventService {
                 throw new Error('No authentication token');
             }
 
-            const response = await fetch(`${API_URL}/events`, {
+            const response = await fetch(`${API_URL}/events/create`, {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -92,7 +92,7 @@ class EventService {
                 throw new Error('No authentication token');
             }
 
-            const response = await fetch(`${API_URL}/events/${id}`, {
+            const response = await fetch(`${API_URL}/events/${id}/update`, {
                 method: 'PUT',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -163,6 +163,26 @@ class EventService {
             return await response.json();
         } catch (error) {
             console.error('Error fetching event participants:', error);
+            throw error;
+        }
+    }
+    async getUpcomingEventsForHomePage() {
+        try {
+            const response = await fetch(`${API_URL}/events/home/upcoming`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                }/*,
+                credentials: 'include'*/ // optional: only needed if cookies/session are used
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            return await response.json();
+        } catch (error) {
+            console.error('Error fetching upcoming events:', error);
             throw error;
         }
     }

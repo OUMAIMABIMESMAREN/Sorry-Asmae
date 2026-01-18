@@ -1,13 +1,19 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 
-const EventDetails = ({ user, events, activeTab, setActiveTab, searchTerm, setSearchTerm }) => {
+const EventDetails = ({ user, events, activeTab, setActiveTab, searchTerm, setSearchTerm, addToCart, setCheckoutStep }) => {
   const { id } = useParams();
   const event = events.find((e) => e.id === parseInt(id));
 
   if (!event) {
-    return <div>Événement introuvable</div>;
+    return <div>Cannot find event</div>;
   }
+
+  const handleReserve = () => {
+    addToCart(event.id);
+    setActiveTab('cart');
+    setCheckoutStep('cart');
+  };
 
   return (
     <div className="dashboard">
@@ -18,7 +24,7 @@ const EventDetails = ({ user, events, activeTab, setActiveTab, searchTerm, setSe
         <div className="search-bar">
           <input
             type="text"
-            placeholder="Rechercher un événement..."
+            placeholder="search events..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -40,8 +46,8 @@ const EventDetails = ({ user, events, activeTab, setActiveTab, searchTerm, setSe
             <span className="cart-badge">2</span>
           </button>
           <div className="user-profile">
-            <img src={user.photo} alt={user.name} />
-            <span>{user.name}</span>
+            <img src={user.photo} alt={user.nickname} />
+            <span>{user.name} {user.nickname}</span>
           </div>
         </div>
       </header>
@@ -52,42 +58,42 @@ const EventDetails = ({ user, events, activeTab, setActiveTab, searchTerm, setSe
             onClick={() => setActiveTab('home')}
           >
             <i className="fas fa-home"></i>
-            <span>Accueil</span>
+            <span>Home</span>
           </button>
           <button 
             className={`nav-button ${activeTab === 'explore' ? 'active' : ''}`}
             onClick={() => setActiveTab('explore')}
           >
             <i className="fas fa-compass"></i>
-            <span>Explorer</span>
+            <span>Explore</span>
           </button>
           <button 
             className={`nav-button ${activeTab === 'bookings' ? 'active' : ''}`}
             onClick={() => setActiveTab('bookings')}
           >
             <i className="fas fa-calendar-check"></i>
-            <span>Mes Réservations</span>
+            <span>My Reservations</span>
           </button>
           <button 
             className={`nav-button ${activeTab === 'favorites' ? 'active' : ''}`}
             onClick={() => setActiveTab('favorites')}
           >
             <i className="fas fa-heart"></i>
-            <span>Favoris</span>
+            <span>Favorites</span>
           </button>
           <button 
             className={`nav-button ${activeTab === 'profile' ? 'active' : ''}`}
             onClick={() => setActiveTab('profile')}
           >
             <i className="fas fa-user"></i>
-            <span>Mon Profil</span>
+            <span>My Profil</span>
           </button>
         </nav>
         
         <div className="help-section">
           <button className="help-button">
             <i className="fas fa-question-circle"></i>
-            <span>Aide & Support</span>
+            <span>Help & Support</span>
           </button>
         </div>
       </aside>
@@ -98,13 +104,20 @@ const EventDetails = ({ user, events, activeTab, setActiveTab, searchTerm, setSe
           <h1>{event.title}</h1>
           <img src={event.image} alt={event.title} />
           <p><strong>Date :</strong> {event.date}</p>
-          <p><strong>Lieu :</strong> {event.location}</p>
+          <p><strong>Location :</strong> {event.location}</p>
           <p><strong>Description :</strong> {event.description || 'Pas de description disponible'}</p>
-          <p><strong>Organisateur :</strong> {event.organizer || 'Non spécifié'}</p>
-          <p><strong>Capacité :</strong> {event.capacity}</p>
-          <p><strong>Places restantes :</strong> {event.capacity - event.sold}</p>
-          <p><strong>Catégorie :</strong> {event.category}</p>
-          <p><strong>État :</strong> {event.liked ? 'Liké' : 'Non liké'}</p>
+          <p><strong>Organizer :</strong> {event.organizer?.name || 'Non spécifié'}</p>
+          <p><strong>Capacity :</strong> {event.capacity}</p>
+          <p><strong>Places Available :</strong> {event.capacity - event.sold}</p>
+          <p><strong>Category :</strong> {event.category}</p>
+          <p><strong>State :</strong> {event.liked ? 'Liké' : 'Non liké'}</p>
+          <button 
+            className="book-button" 
+            onClick={handleReserve}
+            disabled={event.sold >= event.capacity}
+          >
+            {event.sold >= event.capacity ? 'Complet' : 'Réserver maintenant'}
+          </button>
         </div>
       </main>
     </div>

@@ -8,111 +8,111 @@ import "./helpcenter.css";
 
 const faqData = [
   {
-    category: "Compte et inscription",
+    category: "Account and Registration",
     questions: [
       {
-        q: "Comment créer un compte ?",
-        a: "On peut s’inscrire sur la plateforme en cliquant sur le bouton 'S'inscrire' en haut à droite, puis en remplissant le formulaire et en suivant les instructions."
+        q: "How to create an account?",
+        a: "You can register on the platform by clicking the 'Sign Up' button at the top right, then filling out the form and following the instructions."
       },
       {
-        q: "J'ai oublié mon mot de passe, que faire ?",
-        a: "Cliquez sur 'Mot de passe oublié' dans la page de connexion, et suivez les instructions pour réinitialiser votre mot de passe."
+        q: "I forgot my password, what should I do?",
+        a: "Click on 'Forgot Password' on the login page, and follow the instructions to reset your password."
       },
       {
-        q: "Peut-on modifier ses informations personnelles ?",
-        a: "Oui, dans l’espace personnel, sous 'Gestion du compte personnel'."
+        q: "Can I modify my personal information?",
+        a: "Yes, in your personal space, under 'Personal Account Management'."
       },
       {
-        q: "Comment supprimer son compte ?",
-        a: "Allez dans les paramètres, puis dans 'Gérer mon compte personnel'."
+        q: "How to delete my account?",
+        a: "Go to settings, then to 'Manage Personal Account'."
       }
     ]
   },
   {
-    category: "Réservations & billets",
+    category: "Reservations & Tickets",
     questions: [
       {
-        q: "Comment faire une réservation ?",
-        a: "Ajoutez l'événement au panier, remplissez les informations nécessaires, effectuez le paiement si nécessaire, et vous recevrez un e-ticket ou un QR code."
+        q: "How to make a reservation?",
+        a: "Add the event to your cart, fill in the necessary information, make the payment if required, and you will receive an e-ticket or QR code."
       },
       {
-        q: "Peut-on annuler ou modifier une réservation ?",
-        a: "Oui, dans l’espace participant, sous 'Mes réservations'."
+        q: "Can I cancel or modify a reservation?",
+        a: "Yes, in the participant space, under 'My Reservations'."
       },
       {
-        q: "Comment vérifier le statut d’une réservation ?",
-        a: "Dans 'Mes réservations', vous verrez les réservations en cours, confirmées, ou annulées."
+        q: "How to check the status of a reservation?",
+        a: "In 'My Reservations', you will see ongoing, confirmed, or cancelled reservations."
       },
       {
-        q: "Y a-t-il une limite de réservation par utilisateur ?",
-        a: "Oui, il est possible de réserver pour soi et pour d'autres (amis, famille), mais une limite sera fixée (6 ou 8 réservations maximum)."
+        q: "Is there a reservation limit per user?",
+        a: "Yes, you can reserve for yourself and others (friends, family), but a limit will be set (maximum 6 or 8 reservations)."
       },
       {
-        q: "Quelles sont les règles en cas de retard ou d’absence ?",
-        a: "Cela dépend de chaque événement. Veuillez consulter les conditions spécifiques de l'organisateur ou le contacter pour plus d'informations."
+        q: "What are the rules for late arrival or absence?",
+        a: "This depends on each event. Please check the specific conditions of the organizer or contact them for more information."
       }
     ]
   },
   {
-    category: "Paiement & remboursement",
+    category: "Payment & Refund",
     questions: [
       {
-        q: "Quels sont les moyens de paiement acceptés ?",
-        a: "Nous acceptons les cartes bancaires, comme Visa ou PayPal. Les paiements se font en ligne uniquement."
+        q: "What payment methods are accepted?",
+        a: "We accept credit cards, such as Visa or PayPal. Payments are made online only."
       },
       {
-        q: "Peut-on payer en plusieurs fois ?",
-        a: "Non, un seul paiement est accepté."
+        q: "Can I pay in installments?",
+        a: "No, only a single payment is accepted."
       },
       {
-        q: "Que faire en cas d’échec de paiement ?",
-        a: "Vos articles resteront dans le panier. Vous pouvez réessayer le paiement ultérieurement."
+        q: "What to do in case of payment failure?",
+        a: "Your items will remain in the cart. You can try the payment again later."
       },
       {
-        q: "Comment demander un remboursement ?",
-        a: "Si vous êtes éligible (annulation dans les délais, etc.), le remboursement sera automatiquement effectué sur la même carte utilisée. Pour plus d'informations, contactez le support."
+        q: "How to request a refund?",
+        a: "If you are eligible (cancellation within deadlines, etc.), the refund will be automatically processed to the same card used. For more information, contact support."
       }
     ]
   },
   {
-    category: "Assistance & support",
+    category: "Assistance & Support",
     questions: [
       {
-        q: "Comment contacter le support ?",
-        a: "Allez sur le Help Center et remplissez le formulaire. Pensez à consulter les FAQ d’abord."
+        q: "How to contact support?",
+        a: "Go to the Help Center and fill out the form. Remember to check the FAQs first."
       },
       {
-        q: "Quel est le délai moyen de réponse ?",
-        a: "48h en moyenne."
+        q: "What is the average response time?",
+        a: "48 hours on average."
       },
       {
-        q: "Y a-t-il un support téléphonique ?",
-        a: "Oui, consultez la page 'Contactez-nous' pour plus d’infos."
+        q: "Is there phone support?",
+        a: "Yes, check the 'Contact Us' page for more info."
       },
       {
-        q: "À quels horaires le support est-il disponible ?",
-        a: "De 08h00 à 18h00."
+        q: "What are the support hours?",
+        a: "From 8:00 AM to 6:00 PM."
       }
     ]
   },
   {
-    category: "Utilisation de la plateforme",
+    category: "Platform Usage",
     questions: [
       {
-        q: "Comment utiliser le tableau de bord ?",
-        a: "Des guides détaillés seront bientôt disponibles."
+        q: "How to use the dashboard?",
+        a: "Detailed guides will be available soon."
       },
       {
-        q: "Comment devenir partenaire ou organisateur ?",
-        a: "Lors de l’inscription, indiquez que vous êtes un organisateur et suivez les instructions."
+        q: "How to become a partner or organizer?",
+        a: "During registration, indicate that you are an organizer and follow the instructions."
       },
       {
-        q: "Comment gérer ses préférences ?",
-        a: "Fonctionnalité en cours de clarification, restez connecté pour plus d’infos."
+        q: "How to manage preferences?",
+        a: "Feature under clarification, stay tuned for more info."
       },
       {
-        q: "Comment inviter d'autres utilisateurs ?",
-        a: "Vous pouvez leur partager le lien de l'événement ou de la plateforme directement."
+        q: "How to invite other users?",
+        a: "You can share the event or platform link directly with them."
       }
     ]
   }
@@ -150,11 +150,11 @@ const HelpCenter = () => {
       <Header />
 
       <div className="help-center-container">
-        <h1 className="help-title">Centre d’aide</h1>
+        <h1 className="help-title">Help Center</h1>
 
         <input
           type="text"
-          placeholder="Tapez votre question ici..."
+          placeholder="Type your question here..."
           className="help-search"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
@@ -177,7 +177,7 @@ const HelpCenter = () => {
 
         <div className="faq-questions">
           {filteredQuestions.length === 0 ? (
-            <p>Aucun résultat trouvé.</p>
+            <p>No results found.</p>
           ) : (
             filteredQuestions.map((item, idx) => (
               <div
@@ -200,45 +200,40 @@ const HelpCenter = () => {
         </div>
 
         <div className="contact-support">
-          <h2>Besoin d’aide supplémentaire ?</h2>
-          <p>Vous n’avez pas trouvé la réponse à votre question ?</p>
+          <h2>Need additional help?</h2>
+          <p>Haven't found the answer to your question?</p>
           <button onClick={() => setShowSupportForm((prev) => !prev)}>
-            {showSupportForm ? "Fermer le formulaire" : "Contacter le support"}
+            {showSupportForm ? "Close form" : "Contact support"}
           </button>
 
           {showSupportForm && (
             <form className="support-form">
-              <input type="text" placeholder="Votre nom complet" required />
-              <input type="email" placeholder="Votre adresse e-mail" required />
+              <input type="text" placeholder="Your full name" required />
+              <input type="email" placeholder="Your email address" required />
               <select required>
-                <option value="">Sujet</option>
-                <option value="reservation">Problème de réservation</option>
-                <option value="remboursement">Demande de remboursement</option>
-                <option value="technique">Assistance technique</option>
-                <option value="autre">Autre</option>
+                <option value="">Subject</option>
+                <option value="reservation">Reservation issue</option>
+                <option value="remboursement">Refund request</option>
+                <option value="technique">Technical assistance</option>
+                <option value="autre">Other</option>
               </select>
               <textarea
-                placeholder="Votre message"
+                placeholder="Your message"
                 rows="5"
                 required
               ></textarea>
-              <button type="submit">Envoyer la demande</button>
+              <button type="submit">Send request</button>
             </form>
           )}
         </div>
 
         <div className="popular-articles">
-          <h3>Articles populaires</h3>
+          <h3>Popular articles</h3>
           <ul>
-            <li><a href="#">Comment réserver un événement ?</a></li>
-            <li><a href="#">Comprendre votre tableau de bord</a></li>
-            <li><a href="#">Modifier vos informations personnelles</a></li>
+            <li><a href="#">How to book an event?</a></li>
+            <li><a href="#">Understanding your dashboard</a></li>
+            <li><a href="#">Modify your personal information</a></li>
           </ul>
-        </div>
-
-        <div className="chatbot-banner">
-          <img src="/icons/chatbot.svg" alt="Assistant" />
-          <span>👋 Je suis là pour vous aider, posez-moi une question !</span>
         </div>
       </div>
 

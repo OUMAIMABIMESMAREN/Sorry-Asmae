@@ -93,7 +93,8 @@ public class EventMapper {
                 event.isCancelled(),
                 event.getCancellationReason(),
                 mediaUrls,
-                organizerDTO
+                organizerDTO,
+                event.getDuration()
         );
     }
     public static EventDTO toDTO(Event event) {

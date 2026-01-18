@@ -45,6 +45,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/participants/**").authenticated() // <- You may want to secure this later
                 .requestMatchers("/api/organizer/**").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                .requestMatchers("/api/reservations/my").hasRole("PARTICIPANT")
                 .anyRequest().authenticated())
                 .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS));

@@ -15,6 +15,9 @@ public class Event {
 
     @Column(nullable = false)
     private String title;
+    
+    @Column(nullable = false)
+    private String duration;
 
     @Column(nullable = false)
     private String lieu;

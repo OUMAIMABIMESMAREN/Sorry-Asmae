@@ -5,15 +5,15 @@ const API_URL = 'http://localhost:8080/api';
 class ParticipantService {
     async getProfile() {
         try {
-            const token = authService.getToken();
+             const token = authService.getToken();
+            
             if (!token) {
                 throw new Error('No authentication token');
             }
                 console.log("this has to be valid and none empty in every request sent to backand ",token);
-                const response = await fetch(`http://localhost:8080/api/participants/profile`, {
+                const response = await fetch(`${API_URL}/participants/profile`, {
                 method: 'GET',
                 headers: {
-                // 403 means you  didnt sentd this token here verify why by pritining and verfying value that reachs backend
                     Authorization: `Bearer ${token}`,
                     'Content-Type': 'application/json'
                 }
@@ -29,7 +29,6 @@ class ParticipantService {
             throw error;
         }
     }
-
     async getParticipants() {
         try {
             const token = authService.getToken();
@@ -37,7 +36,7 @@ class ParticipantService {
                 throw new Error('No authentication token');
             }
 
-            const response = await fetch(`${API_URL}/participants`, {
+            const response = await fetch(`${API_URL}/participants/All`, {
                 method: 'GET',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -91,7 +90,7 @@ class ParticipantService {
                 throw new Error('No authentication token');
             }
 
-            const response = await fetch(`${API_URL}/participants/profile`, {
+            const response = await fetch(`${API_URL}/participants/me`, {
                 method: 'PUT',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -119,7 +118,7 @@ class ParticipantService {
                 throw new Error('No authentication token');
             }
 
-            const response = await fetch(`${API_URL}/participants/newsletter-frequency`, {
+            const response = await fetch(`${API_URL}/participants/me/newsletter`, {
                 method: 'PUT',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -140,14 +139,14 @@ class ParticipantService {
         }
     }
 
-    async getParticipantReservations(id) {
+    async getParticipantReservations(participantId) {
         try {
             const token = authService.getToken();
             if (!token) {
                 throw new Error('No authentication token');
             }
 
-            const response = await fetch(`${API_URL}/participants/${id}/reservations`, {
+            const response = await fetch(`${API_URL}/reservations/participant/{participantId}`, {
                 method: 'GET',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -174,7 +173,7 @@ class ParticipantService {
             }
 
             const token = authService.getToken();
-            const response = await fetch(`${API_URL}/reservations`, {
+            const response = await fetch(`${API_URL}/reservations/create`, {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -211,7 +210,7 @@ class ParticipantService {
             }
 
             const token = authService.getToken();
-            const response = await fetch(`${API_URL}/reservations/${reservationId}`, {
+            const response = await fetch(`${API_URL}/reservations/${reservationId}/cancel`, {
                 method: 'DELETE',
                 headers: {
                     'Authorization': `Bearer ${token}`,

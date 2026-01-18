@@ -9,26 +9,26 @@ const SignUpType = () => {
   const accountTypes = [
     {
       title: "Participant",
-      description: "Je veux réserver des événements",
+      description: "I want to book events",
       features: [
-        "Accès à tous les événements",
-        "Gestion de mes réservations",
-        "Paiement sécurisé",
-        "Historique des participations"
+        "Access to all events",
+        "Manage my bookings",
+        "Secure payment",
+        "Participation history"
       ],
-      color: "#FFC107", // Jaune
+      color: "#FFC107", // Yellow
       route: '/Auth/participantsignup'
     },
     {
-      title: "Organisateur",
-      description: "Je veux créer des événements",
+      title: "Organizer",
+      description: "I want to create events",
       features: [
-        "Publication d'événements",
-        "Gestion des participants",
-        "Paiements sécurisés",
-        "Statistiques détaillées"
+        "Publish events",
+        "Manage participants",
+        "Secure payments",
+        "Detailed statistics"
       ],
-      color: "#E91E63", // Rose
+      color: "#E91E63", // Pink
       route: '/Auth/organizersignup'
     }
   ];
@@ -36,8 +36,8 @@ const SignUpType = () => {
   return (
     <div className="signup-type-container">
       <div className="signup-type-content">
-        <h2 className="signup-title">Rejoignez notre communauté</h2>
-        <p className="signup-subtitle">Choisissez votre profil pour commencer l'aventure</p>
+        <h2 className="signup-title">Join our community</h2>
+        <p className="signup-subtitle">Choose your profile to start the adventure</p>
         
         <div className="account-cards-grid">
           {accountTypes.map((account, index) => (
@@ -63,14 +63,14 @@ const SignUpType = () => {
                 className="card-button"
                 style={{ backgroundColor: account.color }}
               >
-                Choisir ce profil
+                Choose this profile
               </button>
             </div>
           ))}
         </div>
 
         <div className="already-member">
-          Déjà membre ? <span onClick={() => navigate('/Auth/login')}>Connectez-vous</span>
+          Already a member? <span onClick={() => navigate('/Auth/login')}>Log in</span>
         </div>
       </div>
     </div>

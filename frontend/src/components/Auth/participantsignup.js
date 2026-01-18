@@ -37,13 +37,13 @@ const ParticipantSignup = () => {
       age--;
     }
 
-    if (!formData.fullName.trim()) newErrors.fullName = "Nom complet requis";
-    if (!/^\S+@\S+\.\S+$/.test(formData.email)) newErrors.email = "Email invalide";
-    if (formData.password.length < 8) newErrors.password = "8 caractères minimum";
-    if (formData.password !== formData.confirmPassword) newErrors.confirmPassword = "Les mots de passe ne correspondent pas";
-    if (!formData.phone.match(/^[0-9]{10}$/)) newErrors.phone = "Numéro invalide (10 chiffres)";
-    if (age < 18) newErrors.birthDate = "Vous devez avoir 18 ans ou plus";
-    if (!formData.acceptsTerms) newErrors.acceptsTerms = "Vous devez accepter les CGU";
+    if (!formData.fullName.trim()) newErrors.fullName = "Full name required";
+    if (!/^\S+@\S+\.\S+$/.test(formData.email)) newErrors.email = "Invalid email";
+    if (formData.password.length < 8) newErrors.password = "Minimum 8 characters";
+    if (formData.password !== formData.confirmPassword) newErrors.confirmPassword = "Passwords do not match";
+    if (!formData.phone.match(/^[0-9]{10}$/)) newErrors.phone = "Invalid number (10 digits)";
+    if (age < 18) newErrors.birthDate = "You must be 18 or older";
+    if (!formData.acceptsTerms) newErrors.acceptsTerms = "You must accept the Terms";
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -57,46 +57,42 @@ const ParticipantSignup = () => {
       const [firstName, ...lastNameParts] = formData.fullName.trim().split(" ");
       const lastName = lastNameParts.join(" ") || "";
 
-
       try {
         const response = await axios.post('http://localhost:8080/api/auth/register', {
-                           email: formData.email,
-                           password: formData.password,
-                           f_name: firstName,
-                           l_name: lastName,
-                           phone_num: formData.phone,
-                           birthDate: formData.birthDate,
-                           //address: "Rue Exemple 123", // 🟡 Replace or make a field in form
-                           //ville: "Casablanca",        // 🟡 Replace or make a field in form
-                           role: "PARTICIPANT"
-                         });
-        setSuccessMessage(`Inscription réussie ! Vérifiez votre email: ${formData.email}`);
+          email: formData.email,
+          password: formData.password,
+          f_name: firstName,
+          l_name: lastName,
+          phone_num: formData.phone,
+          birthDate: formData.birthDate,
+          role: "PARTICIPANT"
+        });
+        setSuccessMessage(`Registration successful! Please check your email: ${formData.email}`);
         navigate('/Auth/login');
       } catch (error) {
-        console.error("Erreur d'inscription :", error.response?.data || error.message);
-        alert("Erreur lors de l'inscription. Veuillez réessayer.");
+        console.error("Registration error:", error.response?.data || error.message);
+        alert("Error during registration. Please try again.");
       } finally {
         setIsSubmitting(false);
       }
     }
   };
 
-
   return (
     <div className="participant-signup-container">
       <div className="signup-card">
         <div className="signup-header">
-          <h2>Devenez Participant</h2>
-          <p>Rejoignez notre communauté et découvrez des événements passionnants !</p>
+          <h2>Become a Participant</h2>
+          <p>Join our community and discover exciting events!</p>
         </div>
 
         <form onSubmit={handleSubmit} noValidate>
-          {/* Nom complet */}
+          {/* Full Name */}
           <div className="form-group">
             <label htmlFor="fullName">Full Name*</label>
             <input type="text" id="fullName" name="fullName" value={formData.fullName}
               onChange={handleChange} className={errors.fullName ? 'error' : ''}
-              placeholder="Jean Dupont"
+              placeholder="John Smith"
             />
             {errors.fullName && <span className="error-message">{errors.fullName}</span>}
           </div>
@@ -106,35 +102,35 @@ const ParticipantSignup = () => {
             <label htmlFor="email">Email*</label>
             <input type="email" id="email" name="email" value={formData.email}
               onChange={handleChange} className={errors.email ? 'error' : ''}
-              placeholder="jean@exemple.com"
+              placeholder="john@example.com"
             />
             {errors.email && <span className="error-message">{errors.email}</span>}
           </div>
 
-          {/* Mot de passe */}
+          {/* Password */}
           <div className="form-group">
             <label htmlFor="password">Password*</label>
             <input
               type="password" id="password" name="password" value={formData.password}
               onChange={handleChange} className={errors.password ? 'error' : ''}
-              placeholder="8 caractères minimum"
+              placeholder="Minimum 8 characters"
             />
             {errors.password && <span className="error-message">{errors.password}</span>}
           </div>
 
-          {/* Confirmation mot de passe */}
+          {/* Confirm Password */}
           <div className="form-group">
             <label htmlFor="confirmPassword">Confirm Password*</label>
             <input type="password" id="confirmPassword" name="confirmPassword" value={formData.confirmPassword}
               onChange={handleChange} className={errors.confirmPassword ? 'error' : ''}
-              placeholder="Retapez votre mot de passe"
+              placeholder="Re-enter your password"
             />
             {errors.confirmPassword && (
               <span className="error-message">{errors.confirmPassword}</span>
             )}
           </div>
 
-          {/* Téléphone */}
+          {/* Phone */}
           <div className="form-group">
             <label htmlFor="phone">Phone Number*</label>
             <input type="tel" id="phone" name="phone" value={formData.phone}
@@ -144,7 +140,7 @@ const ParticipantSignup = () => {
             {errors.phone && <span className="error-message">{errors.phone}</span>}
           </div>
 
-          {/* Date de naissance */}
+          {/* Birth Date */}
           <div className="form-group">
             <label htmlFor="birthDate">Birth Date*</label>
             <input type="date" id="birthDate" name="birthDate" value={formData.birthDate}
@@ -155,35 +151,35 @@ const ParticipantSignup = () => {
             )}
           </div>
 
-          {/* Checkbox CGU */}
+          {/* Terms Checkbox */}
           <div className="form-group checkbox-group">
             <input type="checkbox" id="acceptsTerms" name="acceptsTerms"
               checked={formData.acceptsTerms} onChange={handleChange}
               className={errors.acceptsTerms ? 'error' : ''}
             />
             <label htmlFor="acceptsTerms">
-              J'accepte les <a href="/terms" target="_blank">Conditions Générales</a>*
+              I accept the <a href="/terms" target="_blank">Terms and Conditions</a>*
             </label>
             {errors.acceptsTerms && (
               <span className="error-message">{errors.acceptsTerms}</span>
             )}
           </div>
 
-          {/* Bouton de soumission */}
+          {/* Submit Button */}
           <button type="submit" className="submit-button" disabled={isSubmitting}>
             {isSubmitting ? (
               <span className="spinner">⏳</span>
             ) : (
-              "Register "
+              "Register"
             )}
           </button>
         </form>
         <div className="login-redirect">
-          Already member ? <span onClick={() => navigate('/Auth/login')}>Log In</span>
+          Already a member? <span onClick={() => navigate('/Auth/login')}>Log In</span>
         </div>
       </div>
       {/* Success message */}
-            {successMessage && <div className="success-message">{successMessage}</div>}
+      {successMessage && <div className="success-message">{successMessage}</div>}
     </div>
   );
 };

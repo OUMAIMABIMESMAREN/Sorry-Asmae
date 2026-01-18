@@ -12,6 +12,7 @@ import com.oumaimabimesmaren.studentsystem.service.OrganizerService;
 import com.oumaimabimesmaren.studentsystem.service.RemboursementService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -44,6 +45,7 @@ public class OrganizerController {
 
     // ✅ GET /api/organizer - Get all organizers
     @GetMapping("/All")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PARTICIPANT', 'ORGANIZER')")
     public ResponseEntity<List<OrganizerResponseDTO>> getAllOrganizers() {
         List<Organizer> organizers = organizerService.getAllOrganizers();
         List<OrganizerResponseDTO> dtos = organizers.stream()

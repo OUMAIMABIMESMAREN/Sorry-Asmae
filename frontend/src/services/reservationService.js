@@ -10,7 +10,7 @@ class ReservationService {
         throw new Error('No authentication token');
       }
 
-      const response = await fetch(`${API_URL}/reservations`, {
+      const response = await fetch(`${API_URL}/reservations/All`, {
         method: 'GET',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -57,14 +57,14 @@ class ReservationService {
     }
   }
 
-  async getMyReservations() {
+  async getMyReservations(status = 'upcoming') {
     try {
       const token = authService.getToken();
       if (!token) {
         throw new Error('No authentication token');
       }
 
-      const response = await fetch(`${API_URL}/reservations/my`, {
+      const response = await fetch(`${API_URL}/reservations/my?status=${status}`, {
         method: 'GET',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -91,7 +91,7 @@ class ReservationService {
         throw new Error('No authentication token');
       }
 
-      const response = await fetch(`${API_URL}/reservations`, {
+      const response = await fetch(`${API_URL}/reservations/create`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -119,7 +119,7 @@ class ReservationService {
         throw new Error('No authentication token');
       }
 
-      const response = await fetch(`${API_URL}/reservations/${id}`, {
+      const response = await fetch(`${API_URL}/reservations/${id}/update`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${token}`,

@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
+import { useNavigate } from 'react-router-dom';
+import confetti from 'canvas-confetti';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -9,7 +11,7 @@ import Footer from "./footer";
 import LoginPage from "./loginpage";
 import "../App.css";
 import "./home.css";
-import eventsData from "../Data/events.json";
+import { eventService } from '../services/eventService';
 
 const EventWebsite = () => {
   const [showLogin, setShowLogin] = useState(false);
@@ -20,6 +22,9 @@ const EventWebsite = () => {
   const [filteredEvents, setFilteredEvents] = useState([]);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [showFilterButton, setShowFilterButton] = useState(false);
+  const [showPromoButton, setShowPromoButton] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [filters, setFilters] = useState({
     categories: [],
     priceRange: 1000,
@@ -27,17 +32,74 @@ const EventWebsite = () => {
     location: '',
     freeOnly: false
   });
+  const [showPromoPopup, setShowPromoPopup] = useState(false); // État pour le pop-up promo
+  const [copiedCode, setCopiedCode] = useState(null); // État pour le code copié
   const upcomingRef = useRef(null);
+  const navigate = useNavigate();
 
+  // Données statiques des codes promo
+  const promoCodes = [
+    {
+      id: 1,
+      code: "SUMMER25",
+      discount: "25% OFF",
+      event: "Summer Music Festival",
+      expiration: "30/06/2025",
+    },
+    {
+      id: 2,
+      code: "FREEPASS",
+      discount: "Free Entry",
+      event: "Cultural Arts Night",
+      expiration: "15/07/2025",
+    },
+    {
+      id: 3,
+      code: "SPORTS10",
+      discount: "10% OFF",
+      event: "Sports Weekend",
+      expiration: "31/08/2025",
+    },
+  ];
+
+  // Fonction pour copier le code avec confettis
+  const copyCode = (code) => {
+    navigator.clipboard.writeText(code);
+    setCopiedCode(code);
+    confetti({
+      particleCount: 100,
+      spread: 70,
+      origin: { y: 0.6 },
+      colors: ['#E91E63', '#FFC107', '#F8BBD0'],
+    });
+    setTimeout(() => setCopiedCode(null), 2000);
+  };
+
+  // Fetch events from backend
   useEffect(() => {
-    setEvents(eventsData);
-    setFilteredEvents(eventsData);
+    const fetchEvents = async () => {
+      try {
+        setIsLoading(true);
+        setError(null);
+        const data = await eventService.getUpcomingEventsForHomePage();
+        setEvents(data);
+        setFilteredEvents(data);
+      } catch (err) {
+        setError('Failed to fetch events. Please try again later.');
+        console.error('Error fetching events:', err);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchEvents();
   }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         setShowFilterButton(entry.isIntersecting);
+        setShowPromoButton(entry.isIntersecting);
       },
       { threshold: 0.2 }
     );
@@ -58,7 +120,7 @@ const EventWebsite = () => {
       prev.includes(id) ? prev.filter(fav => fav !== id) : [...prev, id]
     );
   };
-  // Fonctions de gestion des filtres
+
   const toggleCategory = (category) => {
     setFilters(prev => ({
       ...prev,
@@ -70,31 +132,20 @@ const EventWebsite = () => {
 
   const applyFilters = () => {
     const results = events.filter(event => {
-      // Filtre par catégorie
       if (filters.categories.length > 0 && !filters.categories.includes(event.category)) {
         return false;
       }
-      
-      // Filtre par prix
-      if (!event.free && event.price > filters.priceRange) return false;
-      
-      // Filtre "Gratuit seulement"
-      if (filters.freeOnly && !event.free) return false;
-      
-      // Filtre par lieu
-      if (filters.location && !event.location.toLowerCase().includes(filters.location.toLowerCase())) {
+      if (event.price > filters.priceRange) return false;
+      if (filters.freeOnly && event.price !== 0) return false;
+      if (filters.location && !event.lieu.toLowerCase().includes(filters.location.toLowerCase())) {
         return false;
       }
-      
-      // Filtre par date (implémentation basique)
-      // Vous pouvez ajouter une logique plus complexe ici
-      
       return true;
     });
     
     setFilteredEvents(results);
     setIsFilterOpen(false);
-    setPage(1); // Reset à la première page après filtrage
+    setPage(1);
   };
 
   const resetFilters = () => {
@@ -116,8 +167,149 @@ const EventWebsite = () => {
     { src: "/images/promo5.webp", alt: "Promo 5" },
   ];
 
-  // Catégories uniques pour les filtres
   const uniqueCategories = [...new Set(events.map(event => event.category))];
+
+  const LoadingSpinner = () => (
+    <div className="loading-spinner">
+      <div className="spinner"></div>
+      <p>Loading events...</p>
+    </div>
+  );
+
+  const ErrorMessage = () => (
+    <div className="error-message">
+      <p>{error}</p>
+      <button onClick={() => window.location.reload()}>Retry</button>
+    </div>
+  );
+
+  const EventCard = ({ event }) => {
+    const [showPopup, setShowPopup] = useState(false);
+    const [isFavorite, setIsFavorite] = useState(event.liked || false);
+
+    const displayPrice = event.price === 0 ? 'Free' : `${event.price} MAD`;
+    const available = event.capacity - (event.sold || 0);
+    const capacityText = `${available}/${event.capacity}`;
+
+    const handleCardClick = (e) => {
+      if (
+        e.target.closest('.event-btn') ||
+        e.target.closest('.favorite-heart')
+      ) return;
+      setShowPopup(true);
+    };
+
+    return (
+      <>
+        {/* Main Card Content */}
+        <div
+          className="event-card"
+          style={{
+            maxWidth: '500px',
+            height: '520px',
+            cursor: 'pointer',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between'
+          }}
+          onClick={handleCardClick}
+        >
+          {/* Your existing card content remains exactly the same */}
+          <div className="event-image-wrapper" style={{position:'relative',height:'300px'}}>
+            <img
+              src={event.videoImageUrl}
+              alt={event.title}
+              className="event-image"
+              style={{height:'100%',width:'100%',objectFit:'cover'}}
+            />
+            <button
+              className={`favorite-heart${isFavorite ? ' liked' : ''}`}
+              style={{position:'absolute',top:'12px',right:'12px',background:'rgba(255,255,255,0.9)',border:'none',borderRadius:'50%',width:'40px', height:'40px',zIndex:2,cursor:'pointer'}}
+              onClick={e => {
+                e.stopPropagation();
+                navigate('/Auth/login');
+              }}
+              aria-label="Favorite"
+            >
+              <i className={isFavorite ? 'fas fa-heart' : 'far fa-heart'}
+                style={{ color: isFavorite ? '#E91E63' : '#333333', fontSize: '1.2rem' }}></i>
+            </button>
+          </div>
+          <div className="event-info" style={{flex:1,display:'flex',flexDirection:'column',justifyContent:'space-between',padding:'20px'}}>
+            <h3 className="event-title" style={{fontSize:'1.25rem',fontWeight:600,marginBottom:'12px',color:'#C2185B'}}>{event.title}</h3>
+            <div style={{display:'flex',alignItems:'center',gap:'10px',marginBottom:'8px'}}>
+              <i className="fas fa-calendar" style={{color:'#E91E63'}}></i>
+              <span>{new Date(event.eventDate).toLocaleDateString()}</span>
+            </div>
+            <div style={{display:'flex', alignItems:'center', gap:'10px', marginBottom:'8px'}}>
+               <i className="fas fa-clock" style={{color:'#E91E63'}}></i>
+               <span>{event.duration}</span>
+            </div>
+            <div style={{display:'flex',alignItems:'center',gap:'10px',marginBottom:'8px'}}>
+              <i className="fas fa-map-marker-alt" style={{color:'#E91E63'}}></i>
+              <span>{event.lieu}</span>
+            </div>
+            <div style={{display:'flex',alignItems:'center',gap:'10px',marginBottom:'8px'}}>
+              <i className="fas fa-ticket-alt" style={{color:'#C2185B'}}></i>
+              <span style={{color:event.price===0?'#2ecc71':'#C2185B',fontWeight:600}}>{displayPrice}</span>
+            </div>
+            <div style={{display:'flex',alignItems:'center',gap:'10px',marginBottom:'16px'}}>
+              <i className="fas fa-users" style={{color:'#E91E63'}}></i>
+              <span>{capacityText}</span>
+            </div>
+            <div style={{marginTop:'auto',display:'flex',gap:'12px'}}>
+              <button
+                className="event-btn book-btn"
+                style={{flex:1,background:'#C2185B',color:'#fff',border:'none',borderRadius:'6px',padding:'12px',fontWeight:600,cursor:'pointer'}}
+                onClick={e => {
+                  e.stopPropagation();
+                  navigate('/Auth/login');
+                }}
+              >
+                <i className="fas fa-ticket-alt"></i> Book Now
+              </button>
+              <button
+                className="event-btn details-btn"
+                style={{flex:1,background:'#F8BBD0',color:'#C2185B',border:'none',borderRadius:'6px',padding:'12px',fontWeight:600,cursor:'pointer'}}
+                onClick={e => {e.stopPropagation();setShowPopup(true);}}
+              >
+                <i className="fas fa-info-circle"></i> Details
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Popup Overlay - Now positioned outside the card */}
+        {showPopup && (
+          <div className="event-popup-overlay" onClick={() => setShowPopup(false)}>
+            <div className="event-popup" onClick={e => e.stopPropagation()}>
+              <div className="popup-content">
+                <span className="close" onClick={() => setShowPopup(false)}>×</span>
+                <div className="popup-body">
+                  <div className="popup-carousel">
+                    <img
+                      src={event.videoImageUrl}
+                      alt={event.title}
+                      className="popup-main-image"
+                    />
+                  </div>
+                  <div className="popup-details">
+                    <h2>{event.title}</h2>
+                    <p><strong>Date:</strong> {new Date(event.eventDate).toLocaleDateString()}</p>
+                    <p><strong>Location:</strong> {event.lieu}</p>
+                    <p><strong>Price:</strong> {displayPrice}</p>
+                    <p><strong>Capacity:</strong> {capacityText}</p>
+                    <p><strong>Description:</strong> {event.description}</p>
+                    <p><strong>Event Duration:</strong> {event.duration}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </>
+    );
+  };
 
   return (
     <div className="event-website">
@@ -139,6 +331,44 @@ const EventWebsite = () => {
           ))}
         </Swiper>
       </div>
+
+      {/* Promo Button */}
+     {showPromoButton && (
+       <button className="promo-button" onClick={() => setShowPromoPopup(true)}>
+         🎁 Promos
+       </button>
+     )}
+
+      {/* Promo Popup */}
+      {showPromoPopup && (
+        <div className="promo-overlay">
+          <div className="promo-container">
+            <div className="promo-header">
+              <h2>Exclusive Offers 🎉</h2>
+              <button onClick={() => setShowPromoPopup(false)} className="close-btn">×</button>
+            </div>
+            <div className="promo-list">
+              {promoCodes.map((promo) => (
+                <div key={promo.id} className="promo-item">
+                  <div className="promo-icon">🎫</div>
+                  <div className="promo-details">
+                    <h3>{promo.discount}</h3>
+                    <p><strong>Event:</strong> {promo.event}</p>
+                    <p><strong>Code:</strong> {promo.code}</p>
+                    <p><strong>Expires:</strong> {promo.expiration}</p>
+                  </div>
+                  <button
+                    className="copy-btn"
+                    onClick={() => copyCode(promo.code)}
+                  >
+                    {copiedCode === promo.code ? "Copied!" : "Copy Code"}
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Categories Section */}
       <div className="categories-section">
@@ -163,7 +393,6 @@ const EventWebsite = () => {
       <div ref={upcomingRef} className="upcoming-events-section">
         <h2 className="section-title">Upcoming Events</h2>
 
-        {/* Bouton Filtres */}
         {showFilterButton && (
           <button
             className="filter-button"
@@ -175,26 +404,24 @@ const EventWebsite = () => {
               zIndex: 1000,
             }}
           >
-            🛠️ Filtres
+            🛠️ Filters
           </button>
         )}
 
-        {/* Sidebar Filtres */}
         {isFilterOpen && (
           <div className="filter-overlay">
             <div className="filter-container">
               <div className="filter-header">
-              <h2>Filtrer les événements</h2>
-              <button onClick={() => setIsFilterOpen(false)} className="close-btn"> &times; </button>
-            </div>
+                <h2>Filter Events</h2>
+                <button onClick={() => setIsFilterOpen(false)} className="close-btn">×</button>
+              </div>
 
-            <div className="filter-groups">
-                {/* Filtre Catégories */}
+              <div className="filter-groups">
                 <div className="filter-group">
-                  <h3>Catégories</h3>
+                  <h3>Categories</h3>
                   <div className="category-tags">
                     {uniqueCategories.map(category => (
-                      <button 
+                      <button
                         key={category}
                         className={`tag ${filters.categories.includes(category) ? 'active' : ''}`}
                         onClick={() => toggleCategory(category)}
@@ -205,14 +432,13 @@ const EventWebsite = () => {
                   </div>
                 </div>
 
-                {/* Filtre Prix */}
                 <div className="filter-group">
-                  <h3>Prix maximum (MAD)</h3>
+                  <h3>Maximum Price (MAD)</h3>
                   <div className="price-range">
-                    <input 
-                      type="range" 
-                      min="0" 
-                      max="1000" 
+                    <input
+                      type="range"
+                      min="0"
+                      max="1000"
                       value={filters.priceRange}
                       onChange={(e) => setFilters({...filters, priceRange: e.target.value})}
                     />
@@ -222,22 +448,21 @@ const EventWebsite = () => {
                       <span>1000+</span>
                     </div>
                   </div>
-                  <label className="free-only">
-                    <input 
-                      type="checkbox" 
+                  <label>
+                    <input
+                      type="checkbox"
                       checked={filters.freeOnly}
                       onChange={(e) => setFilters({...filters, freeOnly: e.target.checked})}
                     />
-                    Événements gratuits seulement
+                    Free events only
                   </label>
                 </div>
 
-                {/* Filtre Lieu */}
                 <div className="filter-group">
-                  <h3>Localisation</h3>
+                  <h3>Location</h3>
                   <input
                     type="text"
-                    placeholder="Ville, lieu..."
+                    placeholder="City, venue..."
                     value={filters.location}
                     onChange={(e) => setFilters({...filters, location: e.target.value})}
                   />
@@ -246,81 +471,39 @@ const EventWebsite = () => {
 
               <div className="filter-actions">
                 <button onClick={resetFilters} className="reset-btn">
-                  Réinitialiser
+                  Reset
                 </button>
                 <button onClick={applyFilters} className="apply-btn">
-                  Appliquer ({filteredEvents.length} résultats)
+                  Apply ({filteredEvents.length} results)
                 </button>
               </div>
             </div>
           </div>
         )}
 
-        <div className="events-grid">
-          {filteredEvents.slice((page - 1) * 10, page * 10).map((event) => (
-            <div key={event.id} className="event-card">
-              <div className="event-image-wrapper">
-                <img src={event.image} alt={event.name} className="event-image" />
-                <span
-                  className="heart-icon"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggleFavorite(event.id);
-                  }}
-                >
-                  {favorites.includes(event.id) ? "❤️" : "🤍"}
-                </span>
-              </div>
-              <div className="event-info">
-                <h3 className="event-title">{event.name}</h3>
-                <p className="organizer">{event.organizer}</p>
-                <p className="date">{event.date} – {event.location}</p>
-                <p className="price">{event.free ? "Free" : `${event.price} MAD`}</p>
-                <button className="see-more-btn" onClick={() => setSelectedEvent(event)}>Voir plus</button>
-              </div>
+        {isLoading ? (
+          <LoadingSpinner />
+        ) : error ? (
+          <ErrorMessage />
+        ) : (
+          <>
+            <div className="events-grid">
+              {filteredEvents.slice((page - 1) * 10, page * 10).map((event) => (
+                <EventCard key={event.id} event={event} />
+              ))}
             </div>
-          ))}
-        </div>
 
-        {/* Pagination */}
-        <div className="pagination">
-          <button onClick={() => setPage(page - 1)} disabled={page === 1}>‹</button>
-          <span>{page}</span>
-          <button onClick={() => setPage(page + 1)} disabled={page * 10 >= events.length}>›</button>
-        </div>
-
-        {/* Popup Event Details */}
-        {selectedEvent && (
-          <div className="event-popup">
-            <div className="popup-content">
-              <span className="close" onClick={() => setSelectedEvent(null)}>×</span>
-              <div className="popup-body">
-                {/* Left side: carousel */}
-                <div className="popup-carousel">
-                  <img src={selectedEvent.image} alt={selectedEvent.name} className="popup-main-image" />
-                </div>
-                {/* Right side: details */}
-                <div className="popup-details">
-                  <h2>{selectedEvent.name}</h2>
-                  <p><strong>Organizer:</strong> {selectedEvent.organizer}</p>
-                  <p><strong>Date:</strong> {selectedEvent.date}</p>
-                  <p><strong>Location:</strong> {selectedEvent.location}</p>
-                  <p><strong>Category:</strong> {selectedEvent.category}</p>
-                  <p><strong>Price:</strong> {selectedEvent.free ? "Free" : `${selectedEvent.price} MAD`}</p>
-                  <p><strong>Capacity:</strong> {selectedEvent.capacity}</p>
-                  <p><strong>Places restantes:</strong> {selectedEvent.remaining}</p>
-                  <p><strong>Description:</strong> {selectedEvent.description}</p>
-                  <button className="reserve-btn">Réserver</button>
-                </div>
-              </div>
+            <div className="pagination">
+              <button onClick={() => setPage(page - 1)} disabled={page === 1}>‹</button>
+              <span>{page}</span>
+              <button onClick={() => setPage(page + 1)} disabled={page * 10 >= filteredEvents.length}>›</button>
             </div>
-          </div>
+          </>
         )}
       </div>
 
-      {/* Login Modal */}
       {showLogin && <LoginPage onClose={() => setShowLogin(false)} />}
-        <Footer/>
+      <Footer/>
     </div>
   );
 };

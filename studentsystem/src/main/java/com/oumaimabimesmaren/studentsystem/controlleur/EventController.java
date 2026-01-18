@@ -89,8 +89,8 @@ public class EventController {
         return ResponseEntity.ok().build();
     }
 
-    @GetMapping("/organizer/{organizerId}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'ORGANIZER')")
+    @GetMapping("/organizer/{organizerId}/events")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PARTICIPANT', 'ORGANIZER')")
     public ResponseEntity<List<EventResponseDTO>> getEventsByOrganizer(@PathVariable Long organizerId) {
         List<EventResponseDTO> events = eventService.getEventsByOrganizer(organizerId);
         return ResponseEntity.ok(events);

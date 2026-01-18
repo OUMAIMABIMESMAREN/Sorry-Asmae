@@ -22,11 +22,11 @@
   }
 
   .logo-getur {
-    color: #FFC107;/* Jaune */
+    color: #FFC107 !important;/* Jaune */
   }
   
   .logo-ticket {
-    color: #E91E63; /* Rose */
+    color: #E91E63 !important; /* Rose */
   }
   
   /* Search bar styling */

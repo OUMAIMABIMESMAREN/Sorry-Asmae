@@ -41,14 +41,20 @@ public class TicketServiceImpl implements TicketService {
         ticket.setType(type);
         ticket.setSeatNumber(seatNumber);
         ticket.setOriginalPrice(reservation.getEvent().getPrice());
+        ticket.setEventTitle(reservation.getEvent().getTitle());
+        ticket.setEventLocation(reservation.getEvent().getLieu());
+        ticket.setEventOrganizer(
+                reservation.getEvent().getOrganizer().getF_name() + " " +
+                        reservation.getEvent().getOrganizer().getL_name()
+        );
 
         try {
             String qrContent = String.format(
                     "Event:%s|Ticket:%s|Seat:%s|Participant:%s",
-                    reservation.getEvent().getId(),
+                    reservation.getEvent().getTitle(),
                     type,
                     seatNumber,
-                    reservation.getParticipant().getId()
+                    reservation.getParticipant().getF_name() + " " + reservation.getParticipant().getL_name()
             );
             ticket.setQrCodeData(qrService.generateQRCodeImage(qrContent, 250, 250));
         } catch (Exception e) {

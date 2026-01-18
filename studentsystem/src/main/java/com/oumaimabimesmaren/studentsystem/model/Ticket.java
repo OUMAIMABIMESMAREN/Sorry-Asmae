@@ -26,6 +26,9 @@ public class Ticket {
 
     private Double originalPrice;
     private Double finalPrice;
+    private String eventTitle;
+    private String eventLocation;
+    private String eventOrganizer;
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(nullable = false)

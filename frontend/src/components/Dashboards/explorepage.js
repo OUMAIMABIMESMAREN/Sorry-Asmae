@@ -43,7 +43,7 @@ const ExplorePage = () => {
     const matchesCategory = filters.category === 'all' || event.category === filters.category;
     const matchesLocation = filters.location === 'all' || event.location === filters.location;
     const matchesPrice = filters.price === 'all' || 
-                         (filters.price === 'free' ? event.price === 'Gratuit' : event.price !== 'Gratuit');
+                         (filters.price === 'free' ? event.price === 'Free' : event.price !== 'Free');
     const matchesSearch = event.title.toLowerCase().includes(filters.searchQuery.toLowerCase()) || 
                          event.location.toLowerCase().includes(filters.searchQuery.toLowerCase());
 
@@ -60,13 +60,13 @@ const ExplorePage = () => {
       {/* Header - Reutilisez le même que dans DashboardParticipant */}
       
       <div className="explore-content">
-        <h1>Explorer les Événements</h1>
+        <h1>Explore Events</h1>
         
         {/* Barre de recherche et filtres */}
         <div className="filters-section">
           <input
             type="text"
-            placeholder="Rechercher par nom ou lieu..."
+            placeholder="Search by name or location..."
             value={filters.searchQuery}
             onChange={(e) => setFilters({...filters, searchQuery: e.target.value})}
             className="search-input"
@@ -77,29 +77,30 @@ const ExplorePage = () => {
               value={filters.category} 
               onChange={(e) => setFilters({...filters, category: e.target.value})}
             >
-              <option value="all">Toutes catégories</option>
-              <option value="musique">Musique</option>
+              <option value="all">All categories</option>
+              <option value="musique">Music</option>
               <option value="art">Art</option>
               <option value="sport">Sport</option>
+              <option value="travel">Travel</option>
             </select>
 
             <select 
               value={filters.location} 
               onChange={(e) => setFilters({...filters, location: e.target.value})}
             >
-              <option value="all">Tous lieux</option>
-              <option value="Paris">Paris</option>
-              <option value="Lyon">Lyon</option>
-              <option value="Marseille">Marseille</option>
+              <option value="all">All locations</option>
+              <option value="Dakhla">Dakhla</option>
+              <option value="Casa">Casablanca</option>
+              <option value="Agadir">Agadir</option>
             </select>
 
             <select 
               value={filters.price} 
               onChange={(e) => setFilters({...filters, price: e.target.value})}
             >
-              <option value="all">Tous prix</option>
-              <option value="free">Gratuit</option>
-              <option value="paid">Payant</option>
+              <option value="all">All Prices</option>
+              <option value="free">Free</option>
+              <option value="paid">Paid</option>
             </select>
           </div>
         </div>
@@ -126,7 +127,7 @@ const ExplorePage = () => {
                     <i className="fas fa-calendar-alt"></i> {event.date}
                   </p>
                   <p className="event-capacity">
-                    Places restantes: {event.capacity - event.sold}/{event.capacity}
+                    Available Places: {event.capacity - event.sold}/{event.capacity}
                   </p>
                 </div>
               </div>
@@ -134,7 +135,7 @@ const ExplorePage = () => {
           ) : (
             <div className="no-results">
               <i className="fas fa-search"></i>
-              <p>Aucun événement ne correspond à vos critères</p>
+              <p>No events found</p>
             </div>
           )}
         </div>

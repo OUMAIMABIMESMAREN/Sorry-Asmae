@@ -1,4 +1,4 @@
-  /* Footer.css - Version enrichie */
+/* Footer.css - Version enrichie */
 
 .site-footer {
     margin-top: 80px; /* Espace avant le footer */
@@ -241,22 +241,21 @@
       text-align: center;
       gap: 30px;
     }
-  
+
     .footer-col h4::after {
       left: 50%;
       transform: translateX(-50%) scaleX(0.4);
     }
-  
+
     .footer-col li {
       justify-content: center;
     }
-  
+
     .footer-slogan {
       margin: 0 auto;
     }
-  
+
     .social-links {
       justify-content: center;
     }
   }
-  

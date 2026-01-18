@@ -32,4 +32,5 @@ public class EventResponseDTO {
     private String cancellationReason;
     private List<String> media;
     private OrganizerResponseDTO organizer;
+    private String duration;
 }

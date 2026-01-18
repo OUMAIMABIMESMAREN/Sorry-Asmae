@@ -1,39 +1,56 @@
-import axios from 'axios';
 import { authService } from '../services/authService';
 
-// Create axios instance
-const api = axios.create({
-    baseURL: 'http://localhost:8080/api',
-    headers: {
-        'Content-Type': 'application/json'
-    }
-});
+const BASE_URL = 'http://localhost:8080/api';
 
-// Request interceptor
-api.interceptors.request.use(
-    (config) => {
-        const token = authService.getToken();
-        if (token) {
-            config.headers.Authorization = `Bearer ${token}`;
-        }
-        return config;
-    },
-    (error) => {
-        return Promise.reject(error);
-    }
-);
+async function fetchApi(endpoint, options = {}) {
+    const token = authService.getToken();
 
-// Response interceptor
-api.interceptors.response.use(
-    (response) => response,
-    (error) => {
-        if (error.response && error.response.status === 401) {
-            // Handle unauthorized access
+    const headers = {
+        'Content-Type': 'application/json',
+        ...options.headers,
+    };
+
+    if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+    }
+
+    const config = {
+        method: options.method || 'GET',
+        headers,
+        body: options.body ? JSON.stringify(options.body) : null,
+    };
+
+    try {
+        const response = await fetch(`${BASE_URL}${endpoint}`, config);
+
+        // Handle 401 (unauthorized)
+        if (response.status === 401) {
             authService.logout();
-            window.location.href = '/login';
+            window.location.href = '/Auth/login';
+            throw new Error('Unauthorized');
         }
-        return Promise.reject(error);
-    }
-);
 
-export default api; 
+        // Handle 403 (forbidden)
+        if (response.status === 403) {
+            throw new Error('Forbidden: You do not have permission.');
+        }
+
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`HTTP error ${response.status}: ${errorText}`);
+        }
+
+        // Parse JSON if available
+        const contentType = response.headers.get('content-type');
+        if (contentType && contentType.includes('application/json')) {
+            return await response.json();
+        }
+
+        return response;
+    } catch (error) {
+        console.error('Fetch API Error:', error);
+        throw error;
+    }
+}
+
+export default fetchApi;
